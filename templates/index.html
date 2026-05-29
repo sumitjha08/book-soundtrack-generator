@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Book Soundtrack Generator</title>
+</head>
+<body>
+    <div class="background-glow"></div>
+    <main class="container">
+        <section class="left-panel">
+            <h1>
+                AI Book <br>
+                <span>Soundtrack</span> <br>
+                Generator
+            </h1>
+
+            <div class="line"></div>
+
+            <p class="description">
+                Paste a novel excerpt and let AI generate a cinematic soundtrack
+                matching the exact emotional atmosphere of your story.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-card">
+                    <h3>⚡ AI Powered</h3>
+                    <p>Emotion detection using NLP</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🎵 Cinematic</h3>
+                    <p>Curated soundtrack generation</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🌌 Immersive</h3>
+                    <p>Storytelling experience</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="right-panel">
+            <form action="/analyze" method="POST">
+            <div class="input-card">
+                <label>
+                    ✏️ Your Novel Excerpt
+                </label>
+
+                <textarea
+                    name="excerpt"
+                    placeholder="Paste your novel excerpt here..."
+                    required></textarea>
+
+                <div class="bottom-info">
+
+                    <span>0 / 5000 characters</span>
+
+                    <span class="tip">
+                        💡 Tip: Detailed scenes give better results
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="generate-btn">
+                🎵 Generate Soundtrack →
+            </button>
+
+        </form>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

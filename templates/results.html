@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Analysis </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="results-container">
+        <h1>Analysis Complete</h1>
+        <div class="result-card">
+
+    <h2>Your Excerpt</h2>
+
+    <p>
+        {{ excerpt }}
+    </p>
+
+</div>
+
+<div class="result-card">
+
+    <h2>Primary Emotion</h2>
+
+    <p>
+        {{ top_emotion }}
+    </p>
+
+</div>
+
+<div class="result-card">
+
+    <h2>Detected Emotions</h2>
+    {% for emotion in emotions %}
+
+        <p>
+            {{ emotion.label }}
+            :
+            {{ (emotion.score * 100)|round(2) }}%
+        </p>
+    {% endfor %}
+</div>
+<div class="result-card">
+
+    <h2>Detected Theme</h2>
+    <p>
+        {{ theme }}
+    </p>
+
+</div>
+<div class="result-card">
+    <h2>Recommended Soundtrack</h2>
+    <div class="songs-grid">
+        {% for song in songs %}
+        <div class="song-card">
+            <img src="{{ song.image }}" alt="Album Cover">
+            <h3>
+                {{ song.name }}
+            </h3>
+
+            <p>
+                {{ song.artist }}
+            </p>
+            <a
+            href="{{ song.url }}"
+            target="_blank">
+            Open in Spotify
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+    </div>
+    
+</body>
+</html>
